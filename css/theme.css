@@ -1,0 +1,9 @@
+:root {
+  --ink: #121A26; --ink-soft: rgba(14, 21, 33, 0.46);
+  --dusk: #2C4358; --plum: #5A4257; --ember: #A9705A;
+  --accent: #F2A65A; --accent-deep: #C97838;
+  --text: #fff; --text-dim: rgba(255,255,255,.72); --text-faint: rgba(255,255,255,.56);
+  --hair: rgba(255,255,255,.34); --hair-low: rgba(255,255,255,.12);
+  --veil: rgba(255,255,255,.12);
+  --r-card: 34px; --r-panel: 26px; --r-pill: 22px;
+}

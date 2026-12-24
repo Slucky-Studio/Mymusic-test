@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MyMusic · prova audio</title>
+<meta name="theme-color" content="#121A26">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MyMusic prova">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<audio id="audio" preload="auto" playsinline></audio>
+<main>
+  <h1>MyMusic · prova audio</h1>
+  <p id="install" class="glass notice" hidden>Aprila dalla schermata Home: tocca Condividi, poi “Aggiungi alla schermata Home”. Le prove fatte in Safari non valgono.</p>
+
+  <section class="glass" aria-label="Player">
+    <div class="now"><img id="cover" src="img/icon-192.png" alt=""><div><h2 id="title">Nessun brano</h2><p id="sub" class="dim">Avvia una prova qui sotto</p></div></div>
+    <div class="off"><strong id="offtime">0:00</strong><span class="label">Musica a schermo spento</span></div>
+    <canvas id="ribbon" role="img" aria-label="Nastro della riproduzione: segni alti a schermo spento, bassi a schermo acceso, vuoti dove la musica si è fermata"></canvas>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Posizione nel brano">
+    <div class="times"><span id="pos">0:00</span><span id="dur">0:00</span></div>
+    <div class="keys">
+      <button id="prev" aria-label="Indietro"><svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM20 5v14L9.5 12z"/></svg></button>
+      <button id="play" class="play" aria-label="Play"><svg viewBox="0 0 24 24"><path id="playicon" d="M7 4.5v15l12.5-7.5z"/></svg></button>
+      <button id="next" aria-label="Avanti"><svg viewBox="0 0 24 24"><path d="M15.600 5H18v14h-2.400zM4 5l10.500 7L4 19z"/></svg></button>
+    </div>
+  </section>
+
+  <section class="glass">
+    <h2>Brani sul telefono</h2>
+    <p id="dlinfo" class="dim"></p>
+    <div class="row" style="margin-top:14px">
+      <button id="download" class="pill">Scarica i brani</button>
+      <label class="pill file">Aggiungi i tuoi MP3<input id="files" type="file" accept="audio/*,.mp3,.m4a" multiple></label>
+    </div>
+    <div id="songs" class="panel" style="margin-top:14px;padding:4px 14px"></div>
+  </section>
+
+  <section class="glass">
+    <h2>Prove</h2>
+    <p class="dim">L’app rileva cosa succede, ma solo tu puoi dire se la musica si sentiva. Segna tu l’esito.</p>
+    <div id="tests" class="list"></div>
+    <div class="row" style="margin-top:14px"><button id="copy" class="pill">Copia i risultati</button></div>
+    <textarea id="report" class="panel" hidden readonly rows="8" style="width:100%;margin-top:12px;color:inherit;font-size:16px" aria-label="Risultati"></textarea>
+  </section>
+
+  <section class="glass">
+    <h2>Se una prova fallisce</h2>
+    <p class="dim">Cambia una sola voce alla volta e ripeti la prova.</p>
+    <fieldset><legend>Passaggio al brano successivo</legend><div class="row" data-set="advance"><button class="pill" data-v="normale">Normale</button><button class="pill" data-v="anticipato">Anticipato</button></div></fieldset>
+    <fieldset><legend>Play e pausa a schermo bloccato</legend><div class="row" data-set="controls"><button class="pill" data-v="app">Gestiti dall’app</button><button class="pill" data-v="ios">Gestiti da iOS</button></div></fieldset>
+  </section>
+
+  <details class="glass"><summary>Registro</summary><pre id="log"></pre><button id="clear" class="pill">Svuota</button></details>
+</main>
+<div id="toast" class="panel" role="status"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
